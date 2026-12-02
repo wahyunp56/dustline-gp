@@ -1,0 +1,221 @@
+/* style.css — DUSTLINE GP presentation: a sunset-gold HUD that sits in the
+   corners and never covers the road. All game art is drawn on the canvas;
+   this file only styles the interface around it. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #14100a;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#game {
+  max-width: 100vw;
+  max-height: 100vh;
+  width: auto;
+  height: auto;
+  display: block;
+  background: #67984a;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #fff;
+}
+
+.panel {
+  position: absolute;
+  background: rgba(10, 14, 20, 0.72);
+  border: 2px solid rgba(245, 166, 35, 0.55);
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-width: 150px;
+}
+
+.panel .label {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #f5a623;
+  font-weight: bold;
+}
+
+.panel .big {
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel .sub {
+  font-size: 13px;
+  color: #d8d8d8;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel .unit { font-size: 16px; color: #d8d8d8; }
+
+#hud-lap { top: 16px; left: 16px; }
+#hud-pos { top: 16px; left: 50%; transform: translateX(-50%); text-align: center; }
+#hud-speed { top: 16px; right: 16px; text-align: right; }
+
+#hud-speed-bar {
+  width: 170px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 5px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+#hud-speed-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #f5a623, #e63b4e);
+  transition: width 0.08s linear;
+}
+
+#hud-map {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  border: 2px solid rgba(245, 166, 35, 0.55);
+  border-radius: 8px;
+}
+
+.countdown {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 130px;
+  font-weight: 900;
+  color: #f5a623;
+  text-shadow: 0 4px 0 #7a2d12, 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.countdown.go { color: #37d67a; }
+
+.message {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.message.show { opacity: 1; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 10, 16, 0.55);
+  pointer-events: auto;
+}
+
+.overlay.hidden { display: none; }
+
+.card {
+  background: rgba(12, 16, 24, 0.94);
+  border: 3px solid #f5a623;
+  border-radius: 16px;
+  padding: 28px 34px;
+  text-align: center;
+  max-width: 860px;
+}
+
+.card .title {
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #f5a623;
+  line-height: 1;
+}
+
+.card .subtitle {
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: #d8d8d8;
+  margin-top: 8px;
+}
+
+.cars {
+  display: flex;
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.car-card {
+  flex: 1;
+  background: #1a2029;
+  border: 2px solid #3a4356;
+  border-radius: 12px;
+  padding: 14px 12px;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+}
+
+.car-card:hover { border-color: #f5a623; }
+.car-card.selected { border-color: #f5a623; background: #2a2113; }
+
+.car-swatch {
+  width: 64px;
+  height: 22px;
+  border-radius: 11px;
+  margin: 0 auto 10px;
+  border: 2px solid #fff;
+}
+
+.car-name { font-size: 20px; font-weight: 900; }
+.car-tag { font-size: 12px; letter-spacing: 2px; color: #f5a623; margin: 4px 0; }
+.car-stats { font-size: 12px; color: #bdbdbd; }
+.car-blurb { font-size: 13px; color: #e8e8e8; margin-top: 6px; }
+
+.btn {
+  pointer-events: auto;
+  background: #f5a623;
+  color: #1a1206;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 42px;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn:hover { background: #ffb63d; }
+
+.controls {
+  font-size: 14px;
+  color: #bdbdbd;
+  margin-top: 12px;
+}
+
+.laps { font-size: 20px; margin: 18px 0; line-height: 1.7; font-variant-numeric: tabular-nums; }
+.laps-total { color: #f5a623; font-weight: bold; }
